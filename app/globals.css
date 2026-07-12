@@ -12,11 +12,13 @@
   --win-titlebar-end: #1084d0;
   --win-titlebar-inactive-start: #808080;
   --win-titlebar-inactive-end: #b5b5b5;
-  --win-desktop: #008080;
+  --win-desktop: #ccff00;
+  --win-accent: #ccff00;
+  --win-accent-text: #1a2400;
   --win-text: #000000;
   --win-money: #006400;
-  --win-money-bright: #00a000;
-  --win-gold: #ffcc00;
+  --win-money-bright: #ccff00;
+  --win-gold: #ccff00;
   --win-link: #0000ee;
   --win-selection: #000080;
   --win-selection-text: #ffffff;
@@ -35,7 +37,7 @@ body {
   margin: 0;
   background-color: var(--win-desktop);
   background-image:
-    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0, rgba(255, 255, 255, 0.035) 2px, transparent 2px, transparent 40px);
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.05) 0, rgba(0, 0, 0, 0.05) 2px, transparent 2px, transparent 40px);
   font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
   font-size: 12px;
   color: var(--win-text);
@@ -121,11 +123,12 @@ a {
 }
 
 .desktop-icon .icon-label {
-  color: #ffffff;
-  text-shadow: 1px 1px 1px #000000;
+  color: #0d1400;
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.5);
   font-size: 11px;
   text-align: center;
   line-height: 1.25;
+  font-weight: bold;
 }
 
 .desktop-icon[data-active="true"] .icon-label {
@@ -461,9 +464,9 @@ table.win-table tr:nth-child(even) td {
 
 .badge-90s {
   display: inline-block;
-  background: var(--win-gold);
-  border: 2px outset #b8860b;
-  color: #7a0000;
+  background: var(--win-accent);
+  border: 2px outset #7a9900;
+  color: var(--win-accent-text);
   font-weight: bold;
   font-size: 10px;
   padding: 2px 8px;
@@ -656,28 +659,89 @@ table.win-table tr:nth-child(even) td {
   max-width: 900px;
   margin: 0 auto 24px;
   padding: 0 16px 10px;
-  color: #e8f3f3;
+  color: #0d1400;
   font-size: 10px;
   text-align: center;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
+  opacity: 0.85;
+}
+
+/* -------------------- table overflow guard -------------------- */
+
+.table-scroll {
+  overflow-x: auto;
 }
 
 @media (max-width: 640px) {
   .desktop-icons {
-    top: 8px;
-    left: 8px;
-    gap: 14px;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 8px 0;
   }
   .desktop-icon {
-    width: 68px;
+    width: 70px;
   }
   .win-shell {
-    margin: 108px auto calc(24px + var(--taskbar-height));
+    margin: 16px auto calc(20px + var(--taskbar-height));
+    padding: 0 8px;
+  }
+  .win-body {
+    padding: 14px 12px 18px;
+  }
+  h1.page-title {
+    font-size: 18px;
   }
   .wizard {
     grid-template-columns: 1fr;
   }
   .wizard-side {
     display: none;
+  }
+  .wizard-main {
+    padding: 14px;
+  }
+  .wizard-actions {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+  .wizard-actions .win-button {
+    flex: 1;
+    justify-content: center;
+  }
+  .taskbar {
+    padding: 3px;
+    gap: 4px;
+  }
+  .start-button span:not(.start-flag) {
+    display: none;
+  }
+  .taskbar-item {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .taskbar-clock {
+    min-width: 64px;
+    padding: 0 8px;
+  }
+  .callout .phone-number {
+    font-size: 18px;
+  }
+  .staff-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .staff-card img {
+    height: 120px;
+  }
+}
+
+@media (max-width: 420px) {
+  .staff-grid {
+    grid-template-columns: 1fr;
   }
 }

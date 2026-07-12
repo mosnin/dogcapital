@@ -34,6 +34,7 @@ export default function HomePage() {
       </p>
 
       <h2 className="section-title">Our Services</h2>
+      <div className="table-scroll">
       <table className="win-table">
         <thead>
           <tr>
@@ -77,6 +78,7 @@ export default function HomePage() {
           </tr>
         </tbody>
       </table>
+      </div>
 
       <div className="paper">
         <div className="paper-title">🪙 coin_prospectus.txt</div>

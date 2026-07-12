@@ -46,6 +46,7 @@ export default function AboutPage() {
       </div>
 
       <h2 className="section-title">Core Values</h2>
+      <div className="table-scroll">
       <table className="win-table">
         <thead>
           <tr>
@@ -72,6 +73,7 @@ export default function AboutPage() {
           </tr>
         </tbody>
       </table>
+      </div>
 
       <h2 className="section-title">$DOG Coin &amp; The Treasury</h2>
       <div className="paper">

@@ -67,7 +67,7 @@ export default function Taskbar() {
           onClick={() => setMenuOpen((v) => !v)}
         >
           <span className="start-flag">🐾</span>
-          Start
+          <span>Start</span>
         </button>
         <div className="taskbar-sep" />
         <div className="taskbar-item bevel-in active">
