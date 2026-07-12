@@ -1,0 +1,683 @@
+/* ===========================================================
+   $Dog Capital Inc. — Windows 95/98 desktop theme
+   =========================================================== */
+
+:root {
+  --win-face: #c0c0c0;
+  --win-face-dark: #808080;
+  --win-face-darker: #000000;
+  --win-face-light: #ffffff;
+  --win-face-highlight: #dfdfdf;
+  --win-titlebar-start: #000080;
+  --win-titlebar-end: #1084d0;
+  --win-titlebar-inactive-start: #808080;
+  --win-titlebar-inactive-end: #b5b5b5;
+  --win-desktop: #008080;
+  --win-text: #000000;
+  --win-money: #006400;
+  --win-money-bright: #00a000;
+  --win-gold: #ffcc00;
+  --win-link: #0000ee;
+  --win-selection: #000080;
+  --win-selection-text: #ffffff;
+  --taskbar-height: 34px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--win-desktop);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.035) 0, rgba(255, 255, 255, 0.035) 2px, transparent 2px, transparent 40px);
+  font-family: "Tahoma", "MS Sans Serif", "Segoe UI", Geneva, Verdana, sans-serif;
+  font-size: 12px;
+  color: var(--win-text);
+  min-height: 100vh;
+  padding-bottom: var(--taskbar-height);
+  cursor: default;
+}
+
+a {
+  color: var(--win-link);
+}
+
+::selection {
+  background: var(--win-selection);
+  color: var(--win-selection-text);
+}
+
+/* -------------------- bevel utility classes -------------------- */
+
+.bevel-out {
+  border-top: 2px solid var(--win-face-light);
+  border-left: 2px solid var(--win-face-light);
+  border-right: 2px solid var(--win-face-darker);
+  border-bottom: 2px solid var(--win-face-darker);
+  box-shadow: inset 1px 1px 0 var(--win-face-highlight), inset -1px -1px 0 var(--win-face-dark);
+  background: var(--win-face);
+}
+
+.bevel-in {
+  border-top: 2px solid var(--win-face-darker);
+  border-left: 2px solid var(--win-face-darker);
+  border-right: 2px solid var(--win-face-light);
+  border-bottom: 2px solid var(--win-face-light);
+  box-shadow: inset 1px 1px 0 var(--win-face-dark), inset -1px -1px 0 var(--win-face-highlight);
+  background: var(--win-face);
+}
+
+.bevel-field {
+  border-top: 2px solid var(--win-face-dark);
+  border-left: 2px solid var(--win-face-dark);
+  border-right: 2px solid var(--win-face-light);
+  border-bottom: 2px solid var(--win-face-light);
+  background: #ffffff;
+}
+
+/* -------------------- desktop icons -------------------- */
+
+.desktop-icons {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 5;
+}
+
+.desktop-icon {
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  padding: 4px;
+  border: 1px dotted transparent;
+  cursor: pointer;
+  background: none;
+}
+
+.desktop-icon:hover {
+  border: 1px dotted #ffffff;
+}
+
+.desktop-icon:focus-visible {
+  outline: 1px dotted #ffffff;
+}
+
+.desktop-icon .icon-glyph {
+  font-size: 34px;
+  line-height: 1;
+  filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.5));
+}
+
+.desktop-icon .icon-label {
+  color: #ffffff;
+  text-shadow: 1px 1px 1px #000000;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.desktop-icon[data-active="true"] .icon-label {
+  background: var(--win-selection);
+  color: var(--win-selection-text);
+  text-shadow: none;
+  padding: 0 2px;
+}
+
+/* -------------------- window chrome -------------------- */
+
+.win-shell {
+  max-width: 900px;
+  margin: 40px auto calc(24px + var(--taskbar-height));
+  padding: 0 16px;
+}
+
+.win-window {
+  background: var(--win-face);
+  border-top: 2px solid var(--win-face-light);
+  border-left: 2px solid var(--win-face-light);
+  border-right: 2px solid var(--win-face-darker);
+  border-bottom: 2px solid var(--win-face-darker);
+  box-shadow: inset 1px 1px 0 var(--win-face-highlight), inset -1px -1px 0 var(--win-face-dark), 6px 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.win-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 3px 3px 6px;
+  background: linear-gradient(90deg, var(--win-titlebar-start), var(--win-titlebar-end));
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.win-titlebar .title-text {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win-titlebar .title-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.win-titlebar .title-btn {
+  width: 18px;
+  height: 16px;
+  background: var(--win-face);
+  border-top: 1px solid var(--win-face-light);
+  border-left: 1px solid var(--win-face-light);
+  border-right: 1px solid var(--win-face-darker);
+  border-bottom: 1px solid var(--win-face-darker);
+  color: #000;
+  font-weight: bold;
+  font-size: 11px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: default;
+}
+
+.win-menubar {
+  display: flex;
+  gap: 14px;
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--win-face-dark);
+  background: var(--win-face);
+  font-size: 12px;
+}
+
+.win-menubar span {
+  cursor: default;
+}
+
+.win-menubar span:hover {
+  background: var(--win-selection);
+  color: var(--win-selection-text);
+  padding: 0 2px;
+}
+
+.win-body {
+  background: var(--win-face);
+  padding: 18px 22px 22px;
+}
+
+.win-statusbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border-top: 1px solid var(--win-face-light);
+  font-size: 11px;
+}
+
+.win-statusbar .status-cell {
+  flex: 1;
+  padding: 1px 6px;
+}
+
+/* -------------------- nested "paper" windows -------------------- */
+
+.paper {
+  background: #ffffff;
+  padding: 14px 16px;
+  margin: 14px 0;
+}
+
+.paper-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  background: linear-gradient(90deg, var(--win-titlebar-start), var(--win-titlebar-end));
+  color: #fff;
+  font-weight: bold;
+  font-size: 11px;
+  margin: -2px -2px 2px;
+}
+
+/* -------------------- headings & type -------------------- */
+
+h1.page-title {
+  font-size: 22px;
+  margin: 0 0 4px;
+  color: var(--win-money);
+  text-shadow: 1px 1px 0 #ffffff;
+}
+
+h2.section-title {
+  display: inline-block;
+  font-size: 14px;
+  margin: 18px 0 8px;
+  background: var(--win-face);
+  padding: 2px 8px 3px;
+  border-top: 1px solid var(--win-face-light);
+  border-left: 1px solid var(--win-face-light);
+  border-right: 1px solid var(--win-face-dark);
+  border-bottom: 1px solid var(--win-face-dark);
+}
+
+.subtitle {
+  font-style: italic;
+  color: #333;
+  margin: 0 0 16px;
+}
+
+.lead {
+  line-height: 1.6;
+}
+
+hr.win-hr {
+  border: none;
+  border-top: 1px solid var(--win-face-dark);
+  border-bottom: 1px solid var(--win-face-light);
+  margin: 16px 0;
+}
+
+/* -------------------- buttons -------------------- */
+
+.win-button {
+  font-family: inherit;
+  font-size: 12px;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-face-light);
+  border-left: 2px solid var(--win-face-light);
+  border-right: 2px solid var(--win-face-darker);
+  border-bottom: 2px solid var(--win-face-darker);
+  box-shadow: inset 1px 1px 0 var(--win-face-highlight);
+  padding: 6px 16px;
+  cursor: pointer;
+  color: #000;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.win-button:active {
+  border-top: 2px solid var(--win-face-darker);
+  border-left: 2px solid var(--win-face-darker);
+  border-right: 2px solid var(--win-face-light);
+  border-bottom: 2px solid var(--win-face-light);
+  box-shadow: inset -1px -1px 0 var(--win-face-highlight);
+}
+
+.win-button.primary {
+  border: 2px solid #000000;
+  font-weight: bold;
+}
+
+/* -------------------- ticker -------------------- */
+
+.ticker-bar {
+  background: #000000;
+  color: var(--win-money-bright);
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  padding: 4px 0;
+  border-top: 2px solid var(--win-face-darker);
+  border-bottom: 2px solid var(--win-face-darker);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: ticker-scroll 26s linear infinite;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* -------------------- table (accounts / staff) -------------------- */
+
+table.win-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+table.win-table th {
+  background: var(--win-titlebar-start);
+  color: #fff;
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid #000;
+}
+
+table.win-table td {
+  border: 1px solid var(--win-face-dark);
+  padding: 8px;
+  background: #ffffff;
+  vertical-align: top;
+}
+
+table.win-table tr:nth-child(even) td {
+  background: #f0f0ff;
+}
+
+/* -------------------- staff cards -------------------- */
+
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin: 14px 0;
+}
+
+.staff-card {
+  background: var(--win-face);
+  border-top: 2px solid var(--win-face-light);
+  border-left: 2px solid var(--win-face-light);
+  border-right: 2px solid var(--win-face-darker);
+  border-bottom: 2px solid var(--win-face-darker);
+  padding: 10px;
+  text-align: center;
+}
+
+.staff-card .photo-frame {
+  background: #ffffff;
+  border-top: 2px solid var(--win-face-darker);
+  border-left: 2px solid var(--win-face-darker);
+  border-right: 2px solid var(--win-face-light);
+  border-bottom: 2px solid var(--win-face-light);
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.staff-card img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.staff-card .staff-name {
+  font-weight: bold;
+  color: var(--win-money);
+  font-size: 13px;
+}
+
+.staff-card .staff-role {
+  font-style: italic;
+  font-size: 11px;
+  margin: 2px 0 8px;
+}
+
+.staff-card .staff-bio {
+  font-size: 11px;
+  text-align: left;
+  line-height: 1.5;
+}
+
+/* -------------------- badges / callouts -------------------- */
+
+.callout {
+  background: #ffffe1;
+  border: 1px solid #000;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+.callout .phone-number {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--win-money);
+}
+
+.blink-text {
+  animation: blinker 1.1s step-start infinite;
+  color: #cc0000;
+  font-weight: bold;
+}
+
+@keyframes blinker {
+  50% { opacity: 0; }
+}
+
+.badge-90s {
+  display: inline-block;
+  background: var(--win-gold);
+  border: 2px outset #b8860b;
+  color: #7a0000;
+  font-weight: bold;
+  font-size: 10px;
+  padding: 2px 8px;
+  transform: rotate(-3deg);
+}
+
+/* -------------------- wizard (get started) -------------------- */
+
+.wizard {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 0;
+  border-top: 2px solid var(--win-face-darker);
+  border-left: 2px solid var(--win-face-darker);
+  border-right: 2px solid var(--win-face-light);
+  border-bottom: 2px solid var(--win-face-light);
+}
+
+.wizard-side {
+  background: linear-gradient(180deg, #000080, #003c8f);
+  color: #fff;
+  padding: 16px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.wizard-side .paw {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.wizard-main {
+  background: #ffffff;
+  padding: 18px 20px;
+}
+
+.wizard-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.wizard-options label:hover {
+  border: 1px dashed var(--win-face-dark);
+}
+
+.wizard-options input {
+  margin-top: 3px;
+}
+
+.wizard-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 20px;
+  border-top: 1px solid var(--win-face-dark);
+  background: var(--win-face);
+}
+
+/* -------------------- taskbar -------------------- */
+
+.taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--taskbar-height);
+  background: var(--win-face);
+  border-top: 2px solid var(--win-face-light);
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  gap: 6px;
+  z-index: 50;
+}
+
+.start-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 10px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.start-button .start-flag {
+  font-size: 15px;
+}
+
+.taskbar-sep {
+  width: 2px;
+  height: 24px;
+  border-left: 1px solid var(--win-face-dark);
+  border-right: 1px solid var(--win-face-light);
+}
+
+.taskbar-item {
+  height: 100%;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  min-width: 140px;
+}
+
+.taskbar-item.active {
+  border-top: 2px solid var(--win-face-darker);
+  border-left: 2px solid var(--win-face-darker);
+  border-right: 2px solid var(--win-face-light);
+  border-bottom: 2px solid var(--win-face-light);
+  box-shadow: inset -1px -1px 0 var(--win-face-highlight);
+}
+
+.taskbar-clock {
+  margin-left: auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  min-width: 82px;
+  justify-content: center;
+}
+
+.start-menu {
+  position: fixed;
+  bottom: var(--taskbar-height);
+  left: 4px;
+  width: 230px;
+  background: var(--win-face);
+  border-top: 2px solid var(--win-face-light);
+  border-left: 2px solid var(--win-face-light);
+  border-right: 2px solid var(--win-face-darker);
+  border-bottom: 2px solid var(--win-face-darker);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  z-index: 60;
+  display: flex;
+}
+
+.start-menu-banner {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: linear-gradient(180deg, #000080, #1084d0);
+  color: #fff;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 10px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 1px;
+}
+
+.start-menu-items {
+  flex: 1;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.start-menu-items a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  text-decoration: none;
+  color: #000;
+  font-size: 12px;
+}
+
+.start-menu-items a:hover {
+  background: var(--win-selection);
+  color: var(--win-selection-text);
+}
+
+.start-menu-items .icon-glyph {
+  font-size: 18px;
+  width: 22px;
+  text-align: center;
+}
+
+.footer-note {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  padding: 0 16px 10px;
+  color: #e8f3f3;
+  font-size: 10px;
+  text-align: center;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 640px) {
+  .desktop-icons {
+    top: 8px;
+    left: 8px;
+    gap: 14px;
+  }
+  .desktop-icon {
+    width: 68px;
+  }
+  .win-shell {
+    margin: 108px auto calc(24px + var(--taskbar-height));
+  }
+  .wizard {
+    grid-template-columns: 1fr;
+  }
+  .wizard-side {
+    display: none;
+  }
+}
